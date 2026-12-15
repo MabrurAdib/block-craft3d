@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#2d5a27" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>BlockCraft 3D — Voxel Sandbox PWA</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- ==================== MAIN MENU ==================== -->
+  <section id="screen-menu" class="screen active">
+    <div class="menu-bg-grid"></div>
+    <div class="menu-card">
+      <div class="logo-wrap">
+        <img src="./icon-192.png" alt="BlockCraft 3D Icon" class="logo-icon" />
+        <div>
+          <h1 class="game-title">BLOCKCRAFT <span>3D</span></h1>
+          <p class="game-subtitle">Pure WebGL 3D Voxel PWA • Desktop &amp; Mobile</p>
+        </div>
+      </div>
+
+      <div class="menu-buttons">
+        <button id="btn-new-game" class="btn btn-primary btn-lg">
+          <span>🌍</span><span>Start New Game</span>
+        </button>
+        <button id="btn-saved-games" class="btn btn-secondary btn-lg">
+          <span>💾</span><span>Saved Game</span>
+        </button>
+        <button id="btn-help" class="btn btn-secondary btn-lg">
+          <span>📖</span><span>Help &amp; Block Guide</span>
+        </button>
+      </div>
+
+      <button id="btn-install-pwa" class="btn btn-accent hidden">
+        📲 Install App on Device
+      </button>
+
+      <footer class="menu-footer">
+        Hobby AI-assisted project • 100% Offline WebGL 3D • Live BD Weather
+      </footer>
+    </div>
+  </section>
+
+  <!-- ==================== NEW GAME MODAL ==================== -->
+  <div id="modal-new-game" class="modal hidden">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2>Start New 3D World</h2>
+        <button class="icon-close" data-close="modal-new-game">&times;</button>
+      </div>
+      <p class="modal-desc">Choose your game mode:</p>
+
+      <div class="mode-grid">
+        <label class="mode-card selected" data-mode="survival">
+          <input type="radio" name="gameMode" value="survival" checked />
+          <div class="mode-title">⚔️ Survival Mode</div>
+          <ul class="mode-list">
+            <li>10 Hearts, fall damage, lava &amp; underwater oxygen</li>
+            <li>Jump easily over 1-block ledges (1.35-block jump!)</li>
+            <li>Mine blocks with realistic break times</li>
+            <li>Unlimited stack size + cheat code support</li>
+          </ul>
+        </label>
+
+        <label class="mode-card" data-mode="creative">
+          <input type="radio" name="gameMode" value="creative" />
+          <div class="mode-title">✨ Creative Mode</div>
+          <ul class="mode-list">
+            <li>Unlimited (∞) of all 44 blocks unlocked</li>
+            <li>Instant block breaking (even Bedrock)</li>
+            <li>Free 3D Flight (double-tap Jump / Fly button)</li>
+            <li>Invincible — pure relaxed 3D building</li>
+          </ul>
+        </label>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-secondary" data-close="modal-new-game">Cancel</button>
+        <button id="btn-launch-new" class="btn btn-primary">Generate 3D World</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SAVED GAMES SCREEN ==================== -->
+  <section id="screen-saves" class="screen">
+    <div class="page-shell">
+      <header class="page-header">
+        <button id="btn-saves-back" class="btn btn-secondary btn-sm">&larr; Back</button>
+        <h2>Saved 3D Worlds</h2>
+        <div></div>
+      </header>
+      <div id="saves-list" class="saves-list"></div>
+    </div>
+  </section>
+
+  <!-- ==================== HELP & BLOCK ENCYCLOPEDIA ==================== -->
+  <section id="screen-help" class="screen">
+    <div class="page-shell">
+      <header class="page-header">
+        <button id="btn-help-back" class="btn btn-secondary btn-sm">&larr; Back</button>
+        <h2>Help &amp; Block Guide</h2>
+        <div></div>
+      </header>
+
+      <div class="help-info-grid">
+        <div class="help-box">
+          <h3>🎮 3D Controls (Mining Default!)</h3>
+          <p><strong>Default Mode:</strong> You start in <strong>⛏️ Mining Mode</strong>. Tap/select any block in the hotbar (or Inventory) to switch to <strong>🧱 Placing Mode</strong>. Tap <code>⛏️</code> (or press <code>0</code> / tap the selected slot again) to switch back to Mining.</p>
+          <p><strong>Desktop:</strong> Click 3D screen to look around (Pointer Lock), <code>W/A/S/D</code> to move, <code>Space</code> to jump (double-tap to fly in Creative, <code>Shift</code> down), <strong>Left-Click</strong> mines in Mining Mode or places in Placing Mode, <strong>Right-Click</strong> places/detonates TNT, <code>E</code> Inventory, <code>T</code> Cheats, <code>Esc</code> Pause.</p>
+          <p><strong>Smartphone:</strong> Use left D-pad to walk, <strong>drag</strong> on screen to look around, <strong>hold</strong> on screen to mine (in Mining Mode) or <strong>tap</strong> to place (when a block is selected).</p>
+        </div>
+        <div class="help-box">
+          <h3>⚡ Cheat Codes &amp; Weather</h3>
+          <p>Open Cheat Console (<code>&gt;_</code> or <code>T</code>) and type <code>INFINITEBLOCKS</code> for <strong>unlimited (∞)</strong> of every block in Survival!</p>
+          <p>Commands: <code>/day</code>, <code>/noon</code>, <code>/night</code>, <code>/clear</code>, <code>/rain</code>, <code>/storm</code>, <code>/heal</code>, <code>/nocheat</code>. Online new games check live <strong>Bangladesh</strong> weather and evolve over time (with full offline fallback).</p>
+        </div>
+      </div>
+
+      <div class="help-toolbar">
+        <input type="text" id="help-search" class="input" placeholder="Search blocks by name or use case..." />
+        <select id="help-category" class="input select-sm">
+          <option value="ALL">All Categories</option>
+          <option value="Nature">Nature</option>
+          <option value="Natural">Natural</option>
+          <option value="Building">Building</option>
+          <option value="Ore">Ore</option>
+          <option value="Decoration">Decoration</option>
+          <option value="Utility">Utility</option>
+          <option value="Lighting">Lighting</option>
+          <option value="Interactive">Interactive</option>
+          <option value="Liquid">Liquid</option>
+          <option value="Precious">Precious</option>
+        </select>
+      </div>
+
+      <div id="help-blocks-grid" class="blocks-grid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== IN-GAME 3D SCREEN ==================== -->
+  <section id="screen-game" class="screen">
+    <div class="canvas-wrap">
+      <canvas id="gl-canvas"></canvas>
+      <canvas id="fx-canvas"></canvas>
+
+      <!-- Top HUD -->
+      <div class="hud-top">
+        <div class="hud-left">
+          <div class="hud-row">
+            <span id="hud-mode" class="badge badge-survival">SURVIVAL</span>
+            <span id="hud-action" class="badge badge-mine">⛏️ MINING</span>
+            <span id="hud-cheat-badge" class="badge badge-cheat hidden">∞ CHEAT</span>
+            <span id="hud-time" class="badge badge-dark">Day 1 • 7:15 AM</span>
+            <span id="hud-weather" class="badge badge-dark">☀️ Clear</span>
+          </div>
+          <div id="hud-vitals" class="hud-vitals">
+            <div id="hud-hearts" class="hearts-bar"></div>
+            <div id="hud-air" class="air-bar hidden"></div>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <button id="btn-cheat" class="hud-btn" title="Cheat Console (T)">&gt;_</button>
+          <button id="btn-inventory" class="hud-btn" title="Inventory (E)">🎒</button>
+          <button id="btn-pause" class="hud-btn" title="Pause (Esc)">⏸</button>
+        </div>
+      </div>
+
+      <div id="game-toast" class="game-toast hidden"></div>
+      <div id="pointer-hint" class="pointer-hint hidden">Click 3D view to lock mouse • Esc to unlock</div>
+
+      <!-- Mobile Touch Controls -->
+      <div id="mobile-controls" class="mobile-controls">
+        <div class="dpad-3d">
+          <div></div>
+          <button id="touch-fwd" class="touch-btn" aria-label="Forward">▲</button>
+          <div></div>
+          <button id="touch-left" class="touch-btn" aria-label="Strafe Left">◀</button>
+          <button id="touch-back" class="touch-btn" aria-label="Backward">▼</button>
+          <button id="touch-right" class="touch-btn" aria-label="Strafe Right">▶</button>
+        </div>
+
+        <div class="touch-right-pad">
+          <button id="touch-fly" class="touch-btn touch-sm hidden" aria-label="Toggle Flight">🪽 Fly</button>
+          <button id="touch-down" class="touch-btn touch-sm hidden" aria-label="Fly Down">⬇</button>
+          <button id="touch-jump" class="touch-btn touch-jump" aria-label="Jump">⬆<br/><span>JUMP</span></button>
+        </div>
+      </div>
+
+      <!-- Bottom Hotbar (Mine Hand + 9 Block Slots) -->
+      <div id="hotbar" class="hotbar"></div>
+    </div>
+  </section>
+
+  <!-- ==================== PAUSE MODAL ==================== -->
+  <div id="modal-pause" class="modal hidden">
+    <div class="modal-panel modal-sm">
+      <div class="modal-header">
+        <h2>Game Paused</h2>
+        <button class="icon-close" id="btn-pause-close">&times;</button>
+      </div>
+
+      <div class="save-box">
+        <label for="input-save-name">Save Current 3D World</label>
+        <div class="save-row">
+          <input type="text" id="input-save-name" class="input" placeholder="Enter world name..." maxlength="36" />
+          <button id="btn-do-save" class="btn btn-primary btn-sm">💾 Save</button>
+        </div>
+        <div id="save-status" class="save-status"></div>
+      </div>
+
+      <div class="pause-buttons">
+        <button id="btn-resume" class="btn btn-primary">▶ Resume Game</button>
+        <button id="btn-switch-mode" class="btn btn-secondary">🔄 Switch Mode (Survival / Creative)</button>
+        <button id="btn-exit-menu" class="btn btn-danger">🚪 Exit to Main Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== INVENTORY MODAL ==================== -->
+  <div id="modal-inventory" class="modal hidden">
+    <div class="modal-panel modal-lg">
+      <div class="modal-header">
+        <h2>All 44 Blocks Inventory</h2>
+        <button class="icon-close" data-close="modal-inventory">&times;</button>
+      </div>
+      <p class="modal-desc">Tap any block to equip it and switch to Placing Mode. Unlimited storage per block type!</p>
+      <input type="text" id="inv-search" class="input" placeholder="Filter blocks..." style="margin-bottom: 10px;" />
+      <div id="inventory-grid" class="inventory-grid"></div>
+    </div>
+  </div>
+
+  <!-- ==================== CHEAT CONSOLE MODAL ==================== -->
+  <div id="modal-cheat" class="modal hidden">
+    <div class="modal-panel modal-sm">
+      <div class="modal-header">
+        <h2>Cheat &amp; Command Console</h2>
+        <button class="icon-close" data-close="modal-cheat">&times;</button>
+      </div>
+      <p class="modal-desc">Type <code>INFINITEBLOCKS</code> for unlimited (∞) of every block! Commands: <code>/day</code>, <code>/noon</code>, <code>/night</code>, <code>/clear</code>, <code>/rain</code>, <code>/storm</code>, <code>/heal</code>.</p>
+      <div class="save-row">
+        <input type="text" id="input-cheat" class="input" placeholder="Type INFINITEBLOCKS..." autocomplete="off" />
+        <button id="btn-apply-cheat" class="btn btn-primary btn-sm">Run</button>
+      </div>
+      <div id="cheat-feedback" class="save-status"></div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

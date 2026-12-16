@@ -51,7 +51,19 @@
     { id: 41, name: 'Red Wool', cat: 'Decoration', solid: true, hardness: 0.5, desc: 'Vibrant crimson woven wool.', use: 'Rugs, roofs, banners, and bright roofs.' },
     { id: 42, name: 'Blue Wool', cat: 'Decoration', solid: true, hardness: 0.5, desc: 'Deep royal-blue woven wool.', use: 'Decorations, flags, and modern builds.' },
     { id: 43, name: 'Gold Block', cat: 'Precious', solid: true, hardness: 2.0, desc: 'Solid gleaming block of pure gold.', use: 'Palaces, statues, and monuments.' },
-    { id: 44, name: 'Diamond Block', cat: 'Precious', solid: true, hardness: 2.5, desc: 'Brilliant shimmering cyan diamond block.', use: 'Ultimate trophy architecture.' }
+    { id: 44, name: 'Diamond Block', cat: 'Precious', solid: true, hardness: 2.5, desc: 'Brilliant shimmering cyan diamond block.', use: 'Ultimate trophy architecture.' },
+    { id: 45, name: 'Oak Slab', cat: 'Slabs', shape: 'slab', solid: true, transparent: true, hardness: 0.75, desc: 'Half-height flat wooden plank slab.', use: 'Smooth walkable stairs, patios, shelves, and low roofs.' },
+    { id: 46, name: 'Birch Slab', cat: 'Slabs', shape: 'slab', solid: true, transparent: true, hardness: 0.75, desc: 'Half-height pale birch wood slab.', use: 'Bright staircases, modern ceilings, and trim.' },
+    { id: 47, name: 'Stone Slab', cat: 'Slabs', shape: 'slab', solid: true, transparent: true, hardness: 1.2, desc: 'Smooth half-height cut stone slab.', use: 'Walkways, plazas, bridges, and architectural steps.' },
+    { id: 48, name: 'Cobblestone Slab', cat: 'Slabs', shape: 'slab', solid: true, transparent: true, hardness: 1.25, desc: 'Half-height rough cobblestone slab.', use: 'Castle battlements, rustic paths, and fortress stairs.' },
+    { id: 49, name: 'Stone Brick Slab', cat: 'Slabs', shape: 'slab', solid: true, transparent: true, hardness: 1.25, desc: 'Half-height carved stone masonry slab.', use: 'Grand staircases, temple floors, and trims.' },
+    { id: 50, name: 'Brick Slab', cat: 'Slabs', shape: 'slab', solid: true, transparent: true, hardness: 1.2, desc: 'Half-height fired red clay brick slab.', use: 'Cottage roofs, garden borders, and brick steps.' },
+    { id: 51, name: 'Sandstone Slab', cat: 'Slabs', shape: 'slab', solid: true, transparent: true, hardness: 0.9, desc: 'Half-height golden sandstone slab.', use: 'Desert temple stairs, courtyards, and terraces.' },
+    { id: 52, name: 'Stone Pillar', cat: 'Pillars', shape: 'pillar', solid: true, transparent: true, hardness: 1.35, desc: 'Round fluted grey stone column with carved rings.', use: 'Castle halls, bridges, colonnades, and monuments.' },
+    { id: 53, name: 'Marble Pillar', cat: 'Pillars', shape: 'pillar', solid: true, transparent: true, hardness: 1.3, desc: 'Round white marble column with classical vertical grooves.', use: 'Palaces, temples, museums, and grand entrances.' },
+    { id: 54, name: 'Sandstone Pillar', cat: 'Pillars', shape: 'pillar', solid: true, transparent: true, hardness: 1.0, desc: 'Round carved golden desert stone column.', use: 'Ancient temples, pyramids, and desert arches.' },
+    { id: 55, name: 'Oak Round Pillar', cat: 'Pillars', shape: 'pillar', solid: true, transparent: true, hardness: 0.95, desc: 'Cylindrical peeled oak timber post with wood rings.', use: 'Log cabins, porches, pergolas, and docks.' },
+    { id: 56, name: 'Birch Round Pillar', cat: 'Pillars', shape: 'pillar', solid: true, transparent: true, hardness: 0.95, desc: 'Cylindrical white birch support post.', use: 'Modern gazebos, bright interiors, and garden posts.' }
   ];
 
   const BLOCK_MAP = new Map();
@@ -311,6 +323,109 @@
         fillNoise(ctx, '#4be6e0', ['#34cfc9', '#7ef5f0'], 44);
         ctx.strokeStyle = '#1fa8a3'; ctx.strokeRect(0.5, 0.5, 15, 15);
         break;
+      case 45: drawPlanksTile(ctx, '#b58952', '#a37843', '#7a572c', 9); break;
+      case 46: drawPlanksTile(ctx, '#d9c896', '#cbb884', '#a89564', 12); break;
+      case 47:
+        fillNoise(ctx, '#8a8a8a', ['#7b7b7b', '#999999', '#6e6e6e'], 47);
+        ctx.strokeStyle = '#5c5c5c'; ctx.strokeRect(0.5, 0.5, 15, 15);
+        break;
+      case 48:
+        fillNoise(ctx, '#7a7a7a', ['#636363', '#8f8f8f', '#525252'], 4);
+        ctx.fillStyle = '#474747';
+        ctx.fillRect(0, 5, 16, 1); ctx.fillRect(0, 11, 16, 1);
+        ctx.fillRect(5, 0, 1, 6); ctx.fillRect(11, 5, 1, 6); ctx.fillRect(3, 11, 1, 5);
+        break;
+      case 49:
+        fillNoise(ctx, '#7d7d7d', ['#6e6e6e', '#8c8c8c'], 21);
+        ctx.fillStyle = '#545454';
+        ctx.fillRect(0, 7, 16, 1); ctx.fillRect(0, 15, 16, 1);
+        ctx.fillRect(7, 0, 1, 8); ctx.fillRect(15, 8, 1, 8);
+        break;
+      case 50:
+        fillNoise(ctx, '#9c483b', ['#873b2f', '#ad5547'], 22);
+        ctx.fillStyle = '#c7c2b8';
+        for (let row = 0; row < 4; row++) {
+          const y = row * 4;
+          ctx.fillRect(0, y, 16, 1);
+          const off = (row % 2) * 4;
+          ctx.fillRect(off, y, 1, 4); ctx.fillRect(off + 8, y, 1, 4);
+        }
+        break;
+      case 51:
+        fillNoise(ctx, '#dfd39a', ['#d4c687', '#ebe0ab'], 23);
+        ctx.fillStyle = '#bfb073';
+        ctx.fillRect(0, 4, 16, 1); ctx.fillRect(0, 12, 16, 1);
+        break;
+      case 52: // Stone Pillar
+        if (face === 'top' || face === 'bottom') {
+          fillNoise(ctx, '#858585', ['#757575', '#969696'], 52);
+          ctx.strokeStyle = '#595959'; ctx.lineWidth = 1.5; ctx.strokeRect(2, 2, 12, 12);
+          ctx.strokeStyle = '#a3a3a3'; ctx.lineWidth = 1; ctx.strokeRect(5, 5, 6, 6);
+        } else {
+          fillNoise(ctx, '#828282', ['#737373', '#919191'], 52);
+          for (let x = 0; x < 16; x += 4) {
+            ctx.fillStyle = '#5e5e5e'; ctx.fillRect(x, 0, 1, 16);
+            ctx.fillStyle = '#9e9e9e'; ctx.fillRect(x + 1, 0, 1, 16);
+          }
+          ctx.fillStyle = '#595959'; ctx.fillRect(0, 0, 16, 2); ctx.fillRect(0, 14, 16, 2);
+        }
+        break;
+      case 53: // Marble Pillar
+        if (face === 'top' || face === 'bottom') {
+          fillNoise(ctx, '#f0eee9', ['#e3e0d8', '#ffffff'], 53);
+          ctx.strokeStyle = '#c4bfb3'; ctx.lineWidth = 1.5; ctx.strokeRect(2, 2, 12, 12);
+          ctx.strokeStyle = '#d6d2c7'; ctx.lineWidth = 1; ctx.strokeRect(5, 5, 6, 6);
+        } else {
+          fillNoise(ctx, '#edeae4', ['#e0ddd5', '#f7f5f0'], 53);
+          for (let x = 0; x < 16; x += 4) {
+            ctx.fillStyle = '#c7c2b6'; ctx.fillRect(x, 0, 1, 16);
+            ctx.fillStyle = '#ffffff'; ctx.fillRect(x + 1, 0, 1, 16);
+          }
+          ctx.fillStyle = '#bdb8ab'; ctx.fillRect(0, 0, 16, 2); ctx.fillRect(0, 14, 16, 2);
+        }
+        break;
+      case 54: // Sandstone Pillar
+        if (face === 'top' || face === 'bottom') {
+          fillNoise(ctx, '#dfd39a', ['#d4c687', '#ebe0ab'], 54);
+          ctx.strokeStyle = '#b5a567'; ctx.lineWidth = 1.5; ctx.strokeRect(2, 2, 12, 12);
+          ctx.strokeStyle = '#f2e8b8'; ctx.lineWidth = 1; ctx.strokeRect(5, 5, 6, 6);
+        } else {
+          fillNoise(ctx, '#dfd39a', ['#d4c687', '#ebe0ab'], 54);
+          for (let x = 0; x < 16; x += 4) {
+            ctx.fillStyle = '#b8a86a'; ctx.fillRect(x, 0, 1, 16);
+            ctx.fillStyle = '#f2e8b8'; ctx.fillRect(x + 1, 0, 1, 16);
+          }
+          ctx.fillStyle = '#b09f60'; ctx.fillRect(0, 0, 16, 2); ctx.fillRect(0, 14, 16, 2);
+        }
+        break;
+      case 55: // Oak Round Pillar
+        if (face === 'top' || face === 'bottom') {
+          fillNoise(ctx, '#b8945f', ['#a37f4b', '#c9a670'], 55);
+          ctx.strokeStyle = '#634625'; ctx.lineWidth = 1.5; ctx.strokeRect(2, 2, 12, 12);
+          ctx.strokeStyle = '#8c693a'; ctx.lineWidth = 1; ctx.strokeRect(5, 5, 6, 6);
+        } else {
+          fillNoise(ctx, '#9c7341', ['#8a6334', '#ad814c'], 55);
+          for (let x = 0; x < 16; x += 4) {
+            ctx.fillStyle = '#6e4e26'; ctx.fillRect(x, 0, 1, 16);
+            ctx.fillStyle = '#ba8e56'; ctx.fillRect(x + 1, 0, 1, 16);
+          }
+          ctx.fillStyle = '#5c3f1d'; ctx.fillRect(0, 0, 16, 2); ctx.fillRect(0, 14, 16, 2);
+        }
+        break;
+      case 56: // Birch Round Pillar
+        if (face === 'top' || face === 'bottom') {
+          fillNoise(ctx, '#d9c896', ['#cbb884', '#e6d7ab'], 56);
+          ctx.strokeStyle = '#9e8d5e'; ctx.lineWidth = 1.5; ctx.strokeRect(2, 2, 12, 12);
+        } else {
+          fillNoise(ctx, '#e6e3da', ['#d9d5ca', '#f2f0e8'], 56);
+          for (let x = 0; x < 16; x += 4) {
+            ctx.fillStyle = '#bab5a8'; ctx.fillRect(x, 0, 1, 16);
+            ctx.fillStyle = '#ffffff'; ctx.fillRect(x + 1, 0, 1, 16);
+          }
+          ctx.fillStyle = '#4a4842';
+          ctx.fillRect(3, 4, 4, 1); ctx.fillRect(10, 9, 5, 1); ctx.fillRect(5, 12, 3, 1);
+        }
+        break;
     }
   }
 
@@ -324,7 +439,7 @@
       return idx;
     };
 
-    const multiFace = new Set([1, 8, 11, 30, 31, 32, 33, 34, 37]);
+    const multiFace = new Set([1, 8, 11, 30, 31, 32, 33, 34, 37, 52, 53, 54, 55, 56]);
     const iconCanvas = document.createElement('canvas');
     iconCanvas.width = 16; iconCanvas.height = 16;
     const iconCtx = iconCanvas.getContext('2d');
@@ -339,8 +454,25 @@
         const s = alloc(b.id, 'side');
         blockFaces[b.id] = { top: s, side: s, bottom: s };
       }
-      // Generate crisp 16x16 UI icon
-      drawTileToCanvas(iconCtx, 0, 0, ctx => drawBlockFace(ctx, b.id, 'side'));
+      // Generate crisp 16x16 UI icon (custom silhouette for Slabs & Round Pillars!)
+      drawTileToCanvas(iconCtx, 0, 0, ctx => {
+        drawBlockFace(ctx, b.id, 'side');
+        if (b.shape === 'slab') {
+          ctx.clearRect(0, 0, 16, 7);
+          ctx.fillStyle = 'rgba(255,255,255,0.22)';
+          ctx.fillRect(0, 7, 16, 1);
+          ctx.strokeStyle = 'rgba(0,0,0,0.45)';
+          ctx.strokeRect(0.5, 7.5, 15, 8);
+        } else if (b.shape === 'pillar') {
+          ctx.clearRect(0, 0, 2, 16);
+          ctx.clearRect(14, 0, 2, 16);
+          ctx.fillStyle = 'rgba(0,0,0,0.28)';
+          ctx.fillRect(2, 0, 2, 16);
+          ctx.fillRect(12, 0, 2, 16);
+          ctx.fillStyle = 'rgba(255,255,255,0.25)';
+          ctx.fillRect(5, 0, 2, 16);
+        }
+      });
       iconUrls[b.id] = iconCanvas.toDataURL();
     }
   }
@@ -842,8 +974,10 @@
         attribute vec3 a_pos;
         uniform mat4 u_mvp;
         uniform vec3 u_offset;
+        uniform float u_scaleY;
         void main() {
-          gl_Position = u_mvp * vec4(a_pos + u_offset, 1.0);
+          vec3 p = vec3(a_pos.x, a_pos.y * u_scaleY, a_pos.z);
+          gl_Position = u_mvp * vec4(p + u_offset, 1.0);
         }
       `;
       const wfs = `
@@ -860,6 +994,7 @@
         pos: gl.getAttribLocation(wp, 'a_pos'),
         mvp: gl.getUniformLocation(wp, 'u_mvp'),
         offset: gl.getUniformLocation(wp, 'u_offset'),
+        scaleY: gl.getUniformLocation(wp, 'u_scaleY'),
         color: gl.getUniformLocation(wp, 'u_color')
       };
     }
@@ -936,16 +1071,82 @@
               continue;
             }
 
+            // Round 16-sided Cylindrical Pillar geometry
+            if (b.shape === 'pillar') {
+              const segs = 16;
+              const rad = 0.44;
+              const cx = x + 0.5, cz = z + 0.5;
+              const topTile = f.top, sideTile = f.side, botTile = f.bottom;
+              const ttx = (topTile % ATLAS_TILES) * tileStep;
+              const tty = Math.floor(topTile / ATLAS_TILES) * tileStep;
+              const btx = (botTile % ATLAS_TILES) * tileStep;
+              const bty = Math.floor(botTile / ATLAS_TILES) * tileStep;
+              const stx = (sideTile % ATLAS_TILES) * tileStep;
+              const sty = Math.floor(sideTile / ATLAS_TILES) * tileStep;
+              const su0 = stx + eps, su1 = stx + tileStep - eps;
+              const sv0 = sty + eps, sv1 = sty + tileStep - eps;
+
+              for (let s = 0; s < segs; s++) {
+                const a0 = (s / segs) * Math.PI * 2;
+                const a1 = ((s + 1) / segs) * Math.PI * 2;
+                const c0 = Math.cos(a0), s0 = Math.sin(a0);
+                const c1 = Math.cos(a1), s1 = Math.sin(a1);
+                const x0p = cx + c0 * rad, z0p = cz + s0 * rad;
+                const x1p = cx + c1 * rad, z1p = cz + s1 * rad;
+
+                // Smooth cylindrical directional lighting
+                const midA = (a0 + a1) * 0.5;
+                const sideShade = 0.68 + 0.28 * (0.5 + 0.5 * Math.cos(midA - 0.8));
+                const uA = su0 + (s / segs) * (su1 - su0);
+                const uB = su0 + ((s + 1) / segs) * (su1 - su0);
+
+                // Side quad (CCW outward)
+                opaque.push(
+                  x1p, y,     z1p, uB, sv1, sideShade, em,
+                  x0p, y,     z0p, uA, sv1, sideShade, em,
+                  x0p, y + 1, z0p, uA, sv0, sideShade, em,
+                  x1p, y,     z1p, uB, sv1, sideShade, em,
+                  x0p, y + 1, z0p, uA, sv0, sideShade, em,
+                  x1p, y + 1, z1p, uB, sv0, sideShade, em
+                );
+
+                // Top cap (+Y)
+                const tuC = ttx + tileStep * 0.5, tvC = tty + tileStep * 0.5;
+                const tu0 = tuC + c0 * (tileStep * 0.46), tv0 = tvC + s0 * (tileStep * 0.46);
+                const tu1 = tuC + c1 * (tileStep * 0.46), tv1 = tvC + s1 * (tileStep * 0.46);
+                opaque.push(
+                  cx,  y + 1, cz,  tuC, tvC, 1.0, em,
+                  x1p, y + 1, z1p, tu1, tv1, 1.0, em,
+                  x0p, y + 1, z0p, tu0, tv0, 1.0, em
+                );
+
+                // Bottom cap (-Y)
+                const buC = btx + tileStep * 0.5, bvC = bty + tileStep * 0.5;
+                const bu0 = buC + c0 * (tileStep * 0.46), bv0 = bvC + s0 * (tileStep * 0.46);
+                const bu1 = buC + c1 * (tileStep * 0.46), bv1 = bvC + s1 * (tileStep * 0.46);
+                opaque.push(
+                  cx,  y, cz,  buC, bvC, 0.56, em,
+                  x0p, y, z0p, bu0, bv0, 0.56, em,
+                  x1p, y, z1p, bu1, bv1, 0.56, em
+                );
+              }
+              continue;
+            }
+
             const showFace = (nx, ny, nz) => {
               const nid = world.get(nx, ny, nz);
               if (nid === 0) return true;
               const nb = BLOCK_MAP.get(nid);
+              if (b.shape === 'slab') {
+                if (ny === y + 1) return true; // Top of slab is at y+0.5 inside cell
+                if (nb.shape === 'slab') return false;
+              }
               if (b.liquid && nb.liquid) return false;
-              if (b.transparent && nid === id) return false;
+              if (b.transparent && !b.shape && nid === id) return false;
               return !!(nb.transparent || nb.liquid);
             };
 
-            const topH = b.liquid && world.get(x, y + 1, z) === 0 ? 0.88 : 1.0;
+            const topH = b.shape === 'slab' ? 0.5 : (b.liquid && world.get(x, y + 1, z) === 0 ? 0.88 : 1.0);
 
             // +Y Top
             if (showFace(x, y + 1, z)) {
@@ -1053,9 +1254,12 @@
 
       // Targeted block wireframe
       if (hit) {
+        const hb = BLOCK_MAP.get(hit.id);
+        const sy = (hb && hb.shape === 'slab') ? 0.5 : 1.0;
         gl.useProgram(this.wireProg);
         gl.uniformMatrix4fv(this.wireLoc.mvp, false, this.mvp);
         gl.uniform3f(this.wireLoc.offset, hit.x, hit.y, hit.z);
+        gl.uniform1f(this.wireLoc.scaleY, sy);
         gl.uniform4f(this.wireLoc.color, 0.05, 0.05, 0.05, 0.85);
         gl.bindBuffer(gl.ARRAY_BUFFER, this.wireBuf);
         gl.enableVertexAttribArray(this.wireLoc.pos);
@@ -1264,7 +1468,7 @@
       if (cmd === 'INFINITEBLOCKS' || cmd === 'UNLIMITED' || cmd === '/GIVEALL' || cmd === 'GODBLOCKS') {
         this.infiniteCheat = true;
         this.cb.onHudUpdate();
-        return { ok: true, msg: '✅ Cheat Active: Unlimited (∞) of all 44 blocks!' };
+        return { ok: true, msg: '✅ Cheat Active: Unlimited (∞) of all 56 blocks!' };
       }
       if (cmd === '/NOCHEAT' || cmd === 'NOCHEAT') {
         this.infiniteCheat = false;
@@ -1360,11 +1564,16 @@
       return null;
     }
 
-    isSolidAt(x, y, z) {
+    getBlockHeight(x, y, z) {
       const id = this.world.get(x, y, z);
-      if (id === 0) return false;
+      if (id === 0) return 0;
       const b = BLOCK_MAP.get(id);
-      return !!(b && b.solid);
+      if (!b || !b.solid) return 0;
+      return b.shape === 'slab' ? 0.5 : 1.0;
+    }
+
+    isSolidAt(x, y, z) {
+      return this.getBlockHeight(x, y, z) > 0;
     }
 
     collides(px, py, pz) {
@@ -1378,11 +1587,30 @@
       for (let y = minY; y <= maxY; y++) {
         for (let z = minZ; z <= maxZ; z++) {
           for (let x = minX; x <= maxX; x++) {
-            if (this.isSolidAt(x, y, z)) return true;
+            const bh = this.getBlockHeight(x, y, z);
+            if (bh > 0 && py + eps < y + bh && py + h - eps > y) {
+              return true;
+            }
           }
         }
       }
       return false;
+    }
+
+    getSupportY(px, py, pz) {
+      const hw = this.player.halfW;
+      const eps = 0.001;
+      const minX = Math.floor(px - hw + eps), maxX = Math.floor(px + hw - eps);
+      const minZ = Math.floor(pz - hw + eps), maxZ = Math.floor(pz + hw - eps);
+      const y = Math.floor(py + eps);
+      let top = y + 1.0;
+      for (let z = minZ; z <= maxZ; z++) {
+        for (let x = minX; x <= maxX; x++) {
+          const bh = this.getBlockHeight(x, y, z);
+          if (bh > 0) top = y + bh;
+        }
+      }
+      return top;
     }
 
     update(dt) {
@@ -1450,17 +1678,31 @@
         p.vy = Math.max(-28.0, p.vy - 28.0 * dt);
       }
 
-      // Axis-separated AABB resolution (X, Z, Y)
+      // Axis-separated AABB resolution (X, Z, Y) with smooth 0.5-block Slab step-up!
       const nextX = p.x + p.vx * dt;
-      if (nextX > 0.5 && nextX < WX - 0.5 && !this.collides(nextX, p.y, p.z)) {
-        p.x = nextX;
+      if (nextX > 0.5 && nextX < WX - 0.5) {
+        if (!this.collides(nextX, p.y, p.z)) {
+          p.x = nextX;
+        } else if ((p.onGround || p.inWater) && !this.collides(nextX, p.y + 0.52, p.z)) {
+          p.x = nextX;
+          p.y += 0.52;
+        } else {
+          p.vx = 0;
+        }
       } else {
         p.vx = 0;
       }
 
       const nextZ = p.z + p.vz * dt;
-      if (nextZ > 0.5 && nextZ < WZ - 0.5 && !this.collides(p.x, p.y, nextZ)) {
-        p.z = nextZ;
+      if (nextZ > 0.5 && nextZ < WZ - 0.5) {
+        if (!this.collides(p.x, p.y, nextZ)) {
+          p.z = nextZ;
+        } else if ((p.onGround || p.inWater) && !this.collides(p.x, p.y + 0.52, nextZ)) {
+          p.z = nextZ;
+          p.y += 0.52;
+        } else {
+          p.vz = 0;
+        }
       } else {
         p.vz = 0;
       }
@@ -1473,8 +1715,8 @@
         if (p.y > p.fallPeakY) p.fallPeakY = p.y;
       } else {
         if (p.vy < 0) {
-          // Landed on top of block
-          p.y = Math.floor(nextY) + 1.0005;
+          // Landed on top of block or half-height slab
+          p.y = this.getSupportY(p.x, nextY, p.z) + 0.0005;
           p.onGround = true;
           if (!wasGrounded && this.mode === 'survival' && !p.inWater) {
             const drop = p.fallPeakY - p.y;

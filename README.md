@@ -14,10 +14,10 @@
   - By default, you start in **Mining Mode (`⛏️`)**.
   - Tap or select any block in your hotbar (or Inventory) to automatically switch to **Placing Mode (`🧱`)** for that block.
   - Tap the **`⛏️` Mine** button (or tap the already-selected block slot again / press `0`) to switch right back to Mining Mode.
-- **44 Classic Blocks:** Nature, Natural, Ores, Building blocks, Decorations, Utility blocks, Lighting (Torches & Glowstone), Liquids (Water & Lava), Snow/Ice, Colored Wool, and Precious Metal/Gem blocks.
+- **56 Blocks (Including Flat Slabs & Round Pillars):** Nature, Natural, Ores, Building blocks, Decorations, Utility blocks, Lighting (Torches & Glowstone), Liquids (Water & Lava), Snow/Ice, Colored Wool, and Precious Metal/Gem blocks.
 - **Two Game Modes Only — Survival & Creative:**
   - **Survival Mode:** 10-heart health bar, fall/lava/drowning damage, realistic block-breaking times, and **unlimited stack capacity** for every block type.
-  - **Creative Mode:** Instant block breaking (including Bedrock), **unlimited (∞)** of all 44 blocks, invincibility, and free 3D flight.
+  - **Creative Mode:** Instant block breaking (including Bedrock), **unlimited (∞)** of all 56 blocks, invincibility, and free 3D flight.
 - **Cheat & Command Console:** Unlock infinite (∞) blocks in Survival mode with `INFINITEBLOCKS`, plus time and weather commands.
 - **Morning-to-Night Cycle & Live Bangladesh Weather:** Syncs with real-time **Bangladesh** weather via the free [Open-Meteo API](https://open-meteo.com/) when starting a new session online, evolves dynamically as in-game time passes, and falls back smoothly to an offline weather cycle when offline.
 - **Named World Saves:** Save and load multiple named 3D worlds offline via IndexedDB (with `localStorage` fallback).
@@ -29,12 +29,12 @@
 ### Main Menu
 1. **Start New Game:** Choose **Survival** or **Creative** mode and generate a fresh 3D world.
 2. **Saved Game:** View, load, or delete your named saved worlds.
-3. **Help & Block Guide:** Visual encyclopedia with a pixel-art image, category, description, and use cases for all 44 blocks, plus controls and cheat codes.
+3. **Help & Block Guide:** Visual encyclopedia with a pixel-art image, category, description, and use cases for all 56 blocks, plus controls and cheat codes.
 4. **Install App on Device:** Appears on supported browsers over HTTPS (like GitHub Pages) to install BlockCraft 3D to your home screen.
 
 ### In-Game HUD & Pause Menu
 - **Pause (`⏸` / `Esc`):** Save current session with a custom name, Resume, Switch between Survival & Creative mode, or Exit to Main Menu.
-- **Inventory (`🎒` / `E`):** Browse or search all 44 blocks and tap any block to equip it (automatically switching to Placing Mode).
+- **Inventory (`🎒` / `E`):** Browse or search all 56 blocks and tap any block to equip it (automatically switching to Placing Mode).
 - **Cheat Console (`>_` / `T` or `/`):** Run cheat codes and time/weather commands.
 
 ---
